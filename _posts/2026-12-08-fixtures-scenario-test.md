@@ -46,19 +46,17 @@ fn right_clicking_the_side_of_a_block_hangs_a_lamp_on_it() {
      block; app setup, input messages and the crosshair ray; what the client renders. -->
 
 The fixture answers the question which data matter. `given_new_world()` builds the world from `a_world()`, a fixture
-that draws its parameters and recipes at random; the test needs none of them, so it names none. `a_stone_block()` is an
-object mother too, but a stone block has no properties, so it returns the block itself. Where a builder has nothing to
-set, there is none.
+that draws its parameters and recipes at random; the test needs none of them, so it names none.
 
-A fixture is about meaning, not about construction. `a_stone_block()` says what the test needs: a block of stone. How
-the fixture produces it does not concern the test. If stone blocks get properties one day, the fixture returns a
-builder with random values, the scenario takes it, and the test stays as it is.
-
-So `a_stone_block()` is not the typical object mother. The typical one returns a builder, and the test sets only the field
-it is about, as in `a_smelter().near(station)` further below. Everything the test leaves open, such as where exactly
-the smelter stands and which way it faces, the fixture or the scenario fills in. The
+`a_stone_block()` is an object mother too, but not a typical one. Object mothers usually return a builder, and the test
+sets only the field it is about, as in `a_smelter().near(station)` further below. Everything the test leaves open, such
+as where exactly the smelter stands and which way it faces, the fixture or the scenario fills in. The
 [post on builders and object mothers]({% post_url 2026-02-05-clean-tests-with-builder-and-mother-object-patterns %})
-shows that case in detail, including nested builders.
+shows that case in detail.
+
+The builder is no dogma, though. A stone block has nothing to set, so `a_stone_block()` returns the block itself. If
+stone blocks get properties one day, that is a refactoring of the fixture and the scenario. The test stays as it is,
+because `a_stone_block()` names what it needs, a block of stone, and not how to build one.
 
 The scenario answers the question how to say it in the language of the game. `given_player_in`, `select_lamp_tool`,
 `right_click_face`: each step is something a player does. How the step does it stays inside the scenario.
@@ -127,6 +125,11 @@ A debugging session is gone once it ends, and every attempt starts by recreating
 again in a second, as often as needed, and after the fix it stays as a regression test.
 
 ## Every change has one place
+
+A test relies on meaning, not on code. `a_stone_block()`, `given_player_in` and
+`right_click_face` are names that give the code behind them a meaning, and that meaning is all the test refers to.
+What the code does to fulfil it belongs to the fixture or the scenario. As long as the meaning stays, the code behind
+a name can change without the test noticing.
 
 The separation pays off when something changes. Each kind of change touches one of the parts:
 
