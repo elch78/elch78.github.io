@@ -154,9 +154,10 @@ on its own.
 
 ## What makes it work
 
-The steps of the scenario have to be steps of the domain just like in Gherkin. A step that only one test needs, or that checks something,
-belongs into that test. Otherwise the scenario fills up with special cases, and a tool like the map builder finds
-nothing it can reuse.
+The steps of the scenario have to be steps of the domain just like in Gherkin. Each step does one thing and can be
+combined with the others; such a step belongs into the scenario even if only one test uses it so far. A check, or a
+precondition that makes sense for one test only, belongs into that test. Otherwise the scenario fills up with special
+cases, and a tool like the map builder finds nothing it can reuse.
 
 The steps have to go through the system's real entry points: commands, services, the API a user calls. A step that
 writes into internal state directly is faster to write, but it creates data the system could never have produced, and
